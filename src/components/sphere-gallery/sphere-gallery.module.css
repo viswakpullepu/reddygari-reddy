@@ -1,0 +1,164 @@
+/* Reverse Engineered Truncated 3D Sphere Architecture (PR KMIT System) */
+
+.sphereRoot {
+  position: relative;
+  width: 100%;
+  height: 88vh;
+  min-height: 720px;
+  max-height: 980px;
+  --radius: 760px;
+  --segments-x: 28;
+  --segments-y: 28;
+  --circ: calc(var(--radius) * 3.14);
+  --rot-y: calc((360deg / var(--segments-x)) / 2);
+  --rot-x: calc((360deg / var(--segments-y)) / 2);
+  --item-width: calc(var(--circ) / var(--segments-x));
+  --item-height: calc(var(--circ) / var(--segments-y));
+  --tile-radius: 16px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background: transparent;
+}
+
+.sphereRoot * {
+  box-sizing: border-box;
+}
+
+.sphere,
+.item,
+.itemImage {
+  transform-style: preserve-3d;
+}
+
+.sphereMain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.sphereMain:active {
+  cursor: grabbing;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: calc(var(--radius) * 1.82);
+  perspective-origin: 50% 50%;
+  contain: layout paint size;
+}
+
+.sphere {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--radius) * -1));
+  will-change: transform;
+}
+
+/* Reverse engineered PR KMIT .item geometry:
+   Every item starts centered at origin, rotates around sphere center, and pushes outward by translateZ */
+.item {
+  width: calc(var(--item-width) * var(--item-size-x, 2));
+  height: calc(var(--item-height) * var(--item-size-y, 2));
+  position: absolute;
+  top: -999px;
+  bottom: -999px;
+  left: -999px;
+  right: -999px;
+  margin: auto;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--rot-y) * (var(--offset-x) + ((var(--item-size-x, 2) - 1) / 2))))
+             rotateX(calc(var(--rot-x) * (var(--offset-y) - ((var(--item-size-y, 2) - 1) / 2))))
+             translateZ(var(--radius));
+}
+
+.itemImage {
+  position: absolute;
+  display: block;
+  top: 7px;
+  right: 7px;
+  bottom: 7px;
+  left: 7px;
+  border-radius: var(--tile-radius, 16px);
+  background: #ffffff;
+  overflow: hidden;
+  backface-visibility: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  pointer-events: auto;
+  transform: translateZ(0) scale(1);
+  contain: paint;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+  border: 1px solid rgba(228, 228, 231, 0.95);
+}
+
+.item[data-primary="true"] .itemImage {
+  transform: translateZ(0) scale(1.05);
+  border-color: #d97706;
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.2), inset 0 0 0 1.5px #d97706;
+}
+
+.itemImage:hover {
+  transform: translateZ(0) scale(1.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), 0 0 0 2px #d97706;
+  border-color: #d97706;
+  z-index: 50;
+}
+
+.itemImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transition: filter 0.22s ease;
+}
+
+.itemImage:hover img {
+  filter: brightness(1.05) saturate(1.05);
+}
+
+/* Light Vignette Radial Gradient & Edge Fades into Warm Bone (pure alpha compositing — no backdrop-filter readback) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(251, 251, 250, 0) 64%, rgba(251, 251, 250, 0.72) 86%, rgba(251, 251, 250, 0.96) 96%, #FBFBFA 100%);
+}
+
+.edgeFadeTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #FBFBFA 15%, transparent 100%);
+}
+
+.edgeFadeBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to top, #FBFBFA 15%, transparent 100%);
+}
