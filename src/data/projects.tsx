@@ -232,7 +232,7 @@ const projects: Project[] = [
   {
     id: "shinforthewin",
     category: "Deep Reinforcement Learning",
-    title: "ShinForTheWin (98% RL Win Rate)",
+    title: "ShinForTheWin (Rank #1 RL Agent)",
     src: "/assets/projects-screenshots/shinforthewin/landing.png",
     screenshots: ["landing.png"],
     skills: {
@@ -245,12 +245,12 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            98% Win Rate Neural Policy Engine in Buckshot Roulette
+            #1 Ranked RL Policy Engine (42.50% Tournament Win Rate)
           </TypographyP>
           <TypographyP className="font-mono">
             Engineered an autonomous reinforcement learning policy for the adversarial Buckshot Roulette environment 
             during the CSES NITW Hackathon. The neural policy balances risk-reward probabilities, shell inventory tracking, 
-            and probabilistic health forecasting to consistently achieve a 98% tournament win rate.
+            and probabilistic health forecasting achieving Rank #1 with +0.3500 avg points and a 42.50% win rate across 120 2-to-4 player tournament permutations (87.0% 1v1 win rate vs random_bot).
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
           <TypographyH3 className="my-4 mt-8">Algorithmic Highlights</TypographyH3>
@@ -273,8 +273,8 @@ const projects: Project[] = [
       frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.ts, PROJECT_SKILLS.tailwind],
       backend: [PROJECT_SKILLS.node, PROJECT_SKILLS.express, PROJECT_SKILLS.ffmpeg],
     },
-    live: "https://github.com/viswakpullepu/bouu-app",
-    github: "https://github.com/viswakpullepu/bouu-app",
+    live: "https://bouu-gamma.vercel.app",
+    github: "https://github.com/viswakpullepu/bouu",
     get content() {
       return (
         <div>
@@ -306,8 +306,8 @@ const projects: Project[] = [
       frontend: [PROJECT_SKILLS.next, PROJECT_SKILLS.react, PROJECT_SKILLS.tailwind],
       backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.docker],
     },
-    live: "https://github.com/viswakpullepu/ThreatLens",
-    github: "https://github.com/viswakpullepu/ThreatLens",
+    live: "https://threatlens-sage.vercel.app",
+    github: "https://github.com/viswakpullepu/threatlens",
     get content() {
       return (
         <div>
@@ -340,7 +340,7 @@ const projects: Project[] = [
       frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.tailwind],
       backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.docker],
     },
-    live: "https://github.com/viswakpullepu/Canarytoken",
+    live: "https://vwww-instagram-puce.vercel.app",
     github: "https://github.com/viswakpullepu/Canarytoken",
     get content() {
       return (
