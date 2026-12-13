@@ -1,7 +1,7 @@
 const config = {
   title: "Vishwak Pullepu | Autonomous Systems, Cybersecurity & AI",
   description: {
-    long: "Explore the portfolio of Vishwak Pullepu, an Autonomous Agent Systems Architect and Cybersecurity Specialist pursuing B.Tech in CSE at CVR College of Engineering. Featuring 34 verified certifications, 98% RL win-rate policy engine, the ESP32 iPhone Agent, BOUU Music Player, and ThreatLens.",
+    long: "Explore the portfolio of Vishwak Pullepu, an Autonomous Agent Systems Architect and Cybersecurity Specialist pursuing B.Tech in CSE at CVR College of Engineering. Featuring 34 verified certifications, #1 ranked CSES NITW RL policy engine, the ESP32 iPhone Agent, BOUU Music Player, and ThreatLens.",
     short:
       "Autonomous Agent Systems Architect, Cybersecurity Specialist & B.Tech CSE at CVR College of Engineering.",
   },
@@ -25,7 +25,7 @@ const config = {
   site: "https://www.vishwak.tech",
 
   githubUsername: "viswakpullepu",
-  githubRepo: "3d-portfolio",
+  githubRepo: "reddygari-reddy",
 
   get ogImg() {
     return this.site + "/assets/avatar.png";
